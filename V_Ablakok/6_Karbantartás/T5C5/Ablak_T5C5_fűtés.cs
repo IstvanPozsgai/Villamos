@@ -696,7 +696,13 @@ namespace Villamos
                 Lekérdezés_Tábla.Columns[4].Width = 100;
                 Lekérdezés_Tábla.Columns[5].HeaderText = "I szakasz";
                 Lekérdezés_Tábla.Columns[5].Width = 100;
+                Lekérdezés_Tábla.Columns[5].DefaultCellStyle.Format = "F2";
+                Lekérdezés_Tábla.Columns[5].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
                 Lekérdezés_Tábla.Columns[6].HeaderText = "II szakasz";
+                Lekérdezés_Tábla.Columns[6].DefaultCellStyle.Format = "F2";
+                Lekérdezés_Tábla.Columns[6].DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
+
                 Lekérdezés_Tábla.Columns[6].Width = 100;
                 Lekérdezés_Tábla.Columns[7].HeaderText = "Fűtés típusa";
                 Lekérdezés_Tábla.Columns[7].Width = 100;
@@ -887,7 +893,7 @@ namespace Villamos
                 {
                     InitialDirectory = "MyDocuments",
                     Title = "Listázott tartalom mentése Excel fájlba",
-                    FileName = $"T5C5_fűtés_{Program.PostásNév.Trim()}-{DateTime.Now:yyyyMMdd}",
+                    FileName = $"T5C5_fűtés_{Program.PostásNév.Trim()}-{DateTime.Now:yyyyMMddHHmmss}",
                     Filter = "Excel |*.xlsx"
                 };
                 // bekérjük a fájl nevét és helyét ha mégse, akkor kilép

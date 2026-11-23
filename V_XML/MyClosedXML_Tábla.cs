@@ -94,17 +94,30 @@ namespace Villamos
                 {
                     if (oszlop.Visible)
                     {
-                        ÚjTábla.Columns.Add(oszlop.HeaderText.Trim ());
+                        // Megőrizzük az oszlop eredeti adattípusát (pl. double, int), ha van neki
+                        Type oszlopTípus = oszlop.ValueType ?? typeof(string);
+                        ÚjTábla.Columns.Add(oszlop.HeaderText.Trim(), oszlopTípus);
                     }
                 }
                 foreach (DataGridViewRow sor in Tábla.Rows)
                 {
+                    // Az új üres sort (AllowUserToAddRows) érdemes kihagyni
+                    if (sor.IsNewRow) continue;
+
                     DataRow ÚjSor = ÚjTábla.NewRow();
+                    int újOszlopIndex = 0; // Külön index az ÚjTáblához, ha vannak rejtett oszlopok!
+
                     for (int i = 0; i < Tábla.Columns.Count; i++)
                     {
+                        //if (Tábla.Columns[i].Visible)
+                        //{
+                        //    ÚjSor[i] = sor.Cells[i].Value;
+                        //}
                         if (Tábla.Columns[i].Visible)
                         {
-                            ÚjSor[i] = sor.Cells[i].Value;
+                            // Ha null az érték, DBNull.Value-t kell átadni a DataTable-nek
+                            ÚjSor[újOszlopIndex] = sor.Cells[i].Value ?? DBNull.Value;
+                            újOszlopIndex++;
                         }
                     }
                     ÚjTábla.Rows.Add(ÚjSor);
