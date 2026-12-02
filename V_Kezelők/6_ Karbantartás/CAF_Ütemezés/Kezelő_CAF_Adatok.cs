@@ -341,7 +341,7 @@ namespace Villamos.Kezelők
         {
             try
             {
-                double sorszám = Sorszám();
+                double sorszám = 1; //Minden évben újraszámozzuk
                 List<string> SzövegGy = new List<string>();
                 foreach (Adat_CAF_Adatok Adat in Adatok)
                 {
