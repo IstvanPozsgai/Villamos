@@ -543,6 +543,7 @@ namespace Villamos.Kezelők
                 Rögzítés(Adatok, helyNapló);
                 //Töröljük az adatokat
                 TörlésArchív(Adatok);
+                Újraszámoz();
             }
             catch (HibásBevittAdat ex)
             {
@@ -553,6 +554,40 @@ namespace Villamos.Kezelők
                 HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
                 MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void Újraszámoz()
+        {
+
+            try
+            {
+                double sorszám = 1;
+                List<string> SzövegGy = new List<string>();
+                List<Adat_CAF_Adatok> Adatok = Lista_Adatok();
+                // Érdemes rendezni az adatokat a sorszámozás előtt (pl. Dátum szerint)
+                List<Adat_CAF_Adatok> rendezettAdatok = Adatok.OrderBy(x => x.Dátum).ToList();
+
+                foreach (Adat_CAF_Adatok Adat in rendezettAdatok)
+                {
+                    // A régi ID alapján keressük meg a sort, és frissítjük az új sorszámra
+                    string szöveg = $"UPDATE {táblanév} SET id = {sorszám} WHERE id = {Adat.Id}";
+
+                    SzövegGy.Add(szöveg);
+                    sorszám++;
+                }
+
+                MyA.ABMódosítás(hely, jelszó, SzövegGy);
+            }
+            catch (HibásBevittAdat ex)
+            {
+                MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (Exception ex)
+            {
+                HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
+                MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
         }
 
         public List<Adat_CAF_Adatok> Lista_Adatok(string hely)
