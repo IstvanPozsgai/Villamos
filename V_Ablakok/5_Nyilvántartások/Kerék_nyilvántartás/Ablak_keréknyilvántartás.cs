@@ -970,6 +970,7 @@ namespace Villamos
                         MyX.Kiir(Tábla.Rows[j].Cells[5].Value.ToStrTrim(), $"F{sor}"); // állapot
                         MyX.Kiir(Tábla.Rows[j].Cells[6].Value.ToStrTrim(), $"G{sor}"); // méret
                     }
+                    if (eleje + 2 > sor) sor = eleje + 2;
                     MyX.Rácsoz(munkalap, $"A{eleje + 2}:i{sor}");
 
                     sor += 2;
