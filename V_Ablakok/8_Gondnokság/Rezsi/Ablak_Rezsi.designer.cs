@@ -117,20 +117,21 @@ namespace Villamos
             this.Label25 = new System.Windows.Forms.Label();
             this.BeRögzít = new System.Windows.Forms.Button();
             this.TabPage6 = new System.Windows.Forms.TabPage();
-            this.Label36 = new System.Windows.Forms.Label();
-            this.KiFelhasználás = new System.Windows.Forms.TextBox();
-            this.KiHonnanRaktár = new System.Windows.Forms.TextBox();
-            this.KiMegnevezés = new System.Windows.Forms.TextBox();
-            this.Label26 = new System.Windows.Forms.Label();
-            this.Label27 = new System.Windows.Forms.Label();
-            this.Label28 = new System.Windows.Forms.Label();
-            this.Kiazonosító = new System.Windows.Forms.ComboBox();
-            this.KiMennyiség = new System.Windows.Forms.TextBox();
-            this.KiKészlet = new System.Windows.Forms.TextBox();
-            this.Label32 = new System.Windows.Forms.Label();
-            this.Label33 = new System.Windows.Forms.Label();
-            this.KiHovaRaktár = new System.Windows.Forms.ComboBox();
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.Label35 = new System.Windows.Forms.Label();
+            this.KiFelhasználás = new System.Windows.Forms.TextBox();
+            this.Label36 = new System.Windows.Forms.Label();
+            this.KiMennyiség = new System.Windows.Forms.TextBox();
+            this.KiMegnevezés = new System.Windows.Forms.TextBox();
+            this.KiHonnanRaktár = new System.Windows.Forms.TextBox();
+            this.Kiazonosító = new System.Windows.Forms.ComboBox();
+            this.KiKészlet = new System.Windows.Forms.TextBox();
+            this.Label33 = new System.Windows.Forms.Label();
+            this.Label27 = new System.Windows.Forms.Label();
+            this.Label32 = new System.Windows.Forms.Label();
+            this.KiHovaRaktár = new System.Windows.Forms.ComboBox();
+            this.Label28 = new System.Windows.Forms.Label();
+            this.Label26 = new System.Windows.Forms.Label();
             this.Kirögzít = new System.Windows.Forms.Button();
             this.TabPage7 = new System.Windows.Forms.TabPage();
             this.Napló_tábla = new Zuby.ADGV.AdvancedDataGridView();
@@ -138,7 +139,6 @@ namespace Villamos
             this.Excelclick = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.BtnSúgó = new System.Windows.Forms.Button();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
             this.Panel2.SuspendLayout();
             this.Lapfülek.SuspendLayout();
             this.TabPage1.SuspendLayout();
@@ -151,9 +151,9 @@ namespace Villamos
             ((System.ComponentModel.ISupportInitialize)(this.Tábla)).BeginInit();
             this.TabPage5.SuspendLayout();
             this.TabPage6.SuspendLayout();
+            this.tableLayoutPanel1.SuspendLayout();
             this.TabPage7.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Napló_tábla)).BeginInit();
-            this.tableLayoutPanel1.SuspendLayout();
             this.SuspendLayout();
             // 
             // Holtart
@@ -375,6 +375,7 @@ namespace Villamos
             this.Törzs_tábla.SortStringChangedInvokeBeforeDatasourceUpdate = true;
             this.Törzs_tábla.TabIndex = 203;
             this.Törzs_tábla.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Törzs_tábla_CellClick);
+            this.Törzs_tábla.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Törzs_tábla_CellDoubleClick);
             this.Törzs_tábla.CellFormatting += new System.Windows.Forms.DataGridViewCellFormattingEventHandler(this.Törzs_tábla_CellFormatting);
             // 
             // CsoportCombo
@@ -859,7 +860,7 @@ namespace Villamos
             this.Tábla.Size = new System.Drawing.Size(1048, 365);
             this.Tábla.SortStringChangedInvokeBeforeDatasourceUpdate = true;
             this.Tábla.TabIndex = 202;
-            this.Tábla.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Tábla_CellClick);
+            this.Tábla.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Tábla_CellDoubleClick);
             // 
             // Excel
             // 
@@ -1044,6 +1045,55 @@ namespace Villamos
             this.TabPage6.TabIndex = 5;
             this.TabPage6.Text = "Anyagkiadás";
             // 
+            // tableLayoutPanel1
+            // 
+            this.tableLayoutPanel1.ColumnCount = 2;
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 24.59893F));
+            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 75.40107F));
+            this.tableLayoutPanel1.Controls.Add(this.Label35, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.KiFelhasználás, 1, 6);
+            this.tableLayoutPanel1.Controls.Add(this.Label36, 0, 6);
+            this.tableLayoutPanel1.Controls.Add(this.KiMennyiség, 1, 5);
+            this.tableLayoutPanel1.Controls.Add(this.KiMegnevezés, 1, 4);
+            this.tableLayoutPanel1.Controls.Add(this.KiHonnanRaktár, 1, 0);
+            this.tableLayoutPanel1.Controls.Add(this.Kiazonosító, 1, 2);
+            this.tableLayoutPanel1.Controls.Add(this.KiKészlet, 1, 3);
+            this.tableLayoutPanel1.Controls.Add(this.Label33, 0, 1);
+            this.tableLayoutPanel1.Controls.Add(this.Label27, 0, 2);
+            this.tableLayoutPanel1.Controls.Add(this.Label32, 0, 3);
+            this.tableLayoutPanel1.Controls.Add(this.KiHovaRaktár, 1, 1);
+            this.tableLayoutPanel1.Controls.Add(this.Label28, 0, 4);
+            this.tableLayoutPanel1.Controls.Add(this.Label26, 0, 5);
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(10, 15);
+            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
+            this.tableLayoutPanel1.RowCount = 7;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(748, 250);
+            this.tableLayoutPanel1.TabIndex = 228;
+            // 
+            // Label35
+            // 
+            this.Label35.AutoSize = true;
+            this.Label35.BackColor = System.Drawing.Color.Silver;
+            this.Label35.Location = new System.Drawing.Point(3, 0);
+            this.Label35.Name = "Label35";
+            this.Label35.Size = new System.Drawing.Size(70, 20);
+            this.Label35.TabIndex = 213;
+            this.Label35.Text = "Honnan:";
+            // 
+            // KiFelhasználás
+            // 
+            this.KiFelhasználás.Location = new System.Drawing.Point(187, 213);
+            this.KiFelhasználás.Name = "KiFelhasználás";
+            this.KiFelhasználás.Size = new System.Drawing.Size(450, 26);
+            this.KiFelhasználás.TabIndex = 226;
+            // 
             // Label36
             // 
             this.Label36.AutoSize = true;
@@ -1054,20 +1104,12 @@ namespace Villamos
             this.Label36.TabIndex = 227;
             this.Label36.Text = "Ki vitte el/ Mire használ:";
             // 
-            // KiFelhasználás
+            // KiMennyiség
             // 
-            this.KiFelhasználás.Location = new System.Drawing.Point(187, 213);
-            this.KiFelhasználás.Name = "KiFelhasználás";
-            this.KiFelhasználás.Size = new System.Drawing.Size(450, 26);
-            this.KiFelhasználás.TabIndex = 226;
-            // 
-            // KiHonnanRaktár
-            // 
-            this.KiHonnanRaktár.Enabled = false;
-            this.KiHonnanRaktár.Location = new System.Drawing.Point(187, 3);
-            this.KiHonnanRaktár.Name = "KiHonnanRaktár";
-            this.KiHonnanRaktár.Size = new System.Drawing.Size(180, 26);
-            this.KiHonnanRaktár.TabIndex = 225;
+            this.KiMennyiség.Location = new System.Drawing.Point(187, 178);
+            this.KiMennyiség.Name = "KiMennyiség";
+            this.KiMennyiség.Size = new System.Drawing.Size(180, 26);
+            this.KiMennyiség.TabIndex = 218;
             // 
             // KiMegnevezés
             // 
@@ -1077,35 +1119,13 @@ namespace Villamos
             this.KiMegnevezés.Size = new System.Drawing.Size(550, 26);
             this.KiMegnevezés.TabIndex = 224;
             // 
-            // Label26
+            // KiHonnanRaktár
             // 
-            this.Label26.AutoSize = true;
-            this.Label26.BackColor = System.Drawing.Color.Silver;
-            this.Label26.Location = new System.Drawing.Point(3, 175);
-            this.Label26.Name = "Label26";
-            this.Label26.Size = new System.Drawing.Size(85, 20);
-            this.Label26.TabIndex = 222;
-            this.Label26.Text = "Mennyiség";
-            // 
-            // Label27
-            // 
-            this.Label27.AutoSize = true;
-            this.Label27.BackColor = System.Drawing.Color.Silver;
-            this.Label27.Location = new System.Drawing.Point(3, 70);
-            this.Label27.Name = "Label27";
-            this.Label27.Size = new System.Drawing.Size(84, 20);
-            this.Label27.TabIndex = 219;
-            this.Label27.Text = "Azonosító:";
-            // 
-            // Label28
-            // 
-            this.Label28.AutoSize = true;
-            this.Label28.BackColor = System.Drawing.Color.Silver;
-            this.Label28.Location = new System.Drawing.Point(3, 140);
-            this.Label28.Name = "Label28";
-            this.Label28.Size = new System.Drawing.Size(103, 20);
-            this.Label28.TabIndex = 221;
-            this.Label28.Text = "Megnevezés:";
+            this.KiHonnanRaktár.Enabled = false;
+            this.KiHonnanRaktár.Location = new System.Drawing.Point(187, 3);
+            this.KiHonnanRaktár.Name = "KiHonnanRaktár";
+            this.KiHonnanRaktár.Size = new System.Drawing.Size(180, 26);
+            this.KiHonnanRaktár.TabIndex = 225;
             // 
             // Kiazonosító
             // 
@@ -1117,13 +1137,6 @@ namespace Villamos
             this.Kiazonosító.TabIndex = 220;
             this.Kiazonosító.SelectedIndexChanged += new System.EventHandler(this.Kiazonosító_SelectedIndexChanged);
             // 
-            // KiMennyiség
-            // 
-            this.KiMennyiség.Location = new System.Drawing.Point(187, 178);
-            this.KiMennyiség.Name = "KiMennyiség";
-            this.KiMennyiség.Size = new System.Drawing.Size(180, 26);
-            this.KiMennyiség.TabIndex = 218;
-            // 
             // KiKészlet
             // 
             this.KiKészlet.Enabled = false;
@@ -1131,16 +1144,6 @@ namespace Villamos
             this.KiKészlet.Name = "KiKészlet";
             this.KiKészlet.Size = new System.Drawing.Size(180, 26);
             this.KiKészlet.TabIndex = 217;
-            // 
-            // Label32
-            // 
-            this.Label32.AutoSize = true;
-            this.Label32.BackColor = System.Drawing.Color.Silver;
-            this.Label32.Location = new System.Drawing.Point(3, 105);
-            this.Label32.Name = "Label32";
-            this.Label32.Size = new System.Drawing.Size(65, 20);
-            this.Label32.TabIndex = 216;
-            this.Label32.Text = "Készlet:";
             // 
             // Label33
             // 
@@ -1152,6 +1155,26 @@ namespace Villamos
             this.Label33.TabIndex = 215;
             this.Label33.Text = "Hova:";
             // 
+            // Label27
+            // 
+            this.Label27.AutoSize = true;
+            this.Label27.BackColor = System.Drawing.Color.Silver;
+            this.Label27.Location = new System.Drawing.Point(3, 70);
+            this.Label27.Name = "Label27";
+            this.Label27.Size = new System.Drawing.Size(84, 20);
+            this.Label27.TabIndex = 219;
+            this.Label27.Text = "Azonosító:";
+            // 
+            // Label32
+            // 
+            this.Label32.AutoSize = true;
+            this.Label32.BackColor = System.Drawing.Color.Silver;
+            this.Label32.Location = new System.Drawing.Point(3, 105);
+            this.Label32.Name = "Label32";
+            this.Label32.Size = new System.Drawing.Size(65, 20);
+            this.Label32.TabIndex = 216;
+            this.Label32.Text = "Készlet:";
+            // 
             // KiHovaRaktár
             // 
             this.KiHovaRaktár.FormattingEnabled = true;
@@ -1162,15 +1185,25 @@ namespace Villamos
             this.KiHovaRaktár.Sorted = true;
             this.KiHovaRaktár.TabIndex = 214;
             // 
-            // Label35
+            // Label28
             // 
-            this.Label35.AutoSize = true;
-            this.Label35.BackColor = System.Drawing.Color.Silver;
-            this.Label35.Location = new System.Drawing.Point(3, 0);
-            this.Label35.Name = "Label35";
-            this.Label35.Size = new System.Drawing.Size(70, 20);
-            this.Label35.TabIndex = 213;
-            this.Label35.Text = "Honnan:";
+            this.Label28.AutoSize = true;
+            this.Label28.BackColor = System.Drawing.Color.Silver;
+            this.Label28.Location = new System.Drawing.Point(3, 140);
+            this.Label28.Name = "Label28";
+            this.Label28.Size = new System.Drawing.Size(103, 20);
+            this.Label28.TabIndex = 221;
+            this.Label28.Text = "Megnevezés:";
+            // 
+            // Label26
+            // 
+            this.Label26.AutoSize = true;
+            this.Label26.BackColor = System.Drawing.Color.Silver;
+            this.Label26.Location = new System.Drawing.Point(3, 175);
+            this.Label26.Name = "Label26";
+            this.Label26.Size = new System.Drawing.Size(85, 20);
+            this.Label26.TabIndex = 222;
+            this.Label26.Text = "Mennyiség";
             // 
             // Kirögzít
             // 
@@ -1224,6 +1257,7 @@ namespace Villamos
             this.Napló_tábla.Size = new System.Drawing.Size(1048, 353);
             this.Napló_tábla.SortStringChangedInvokeBeforeDatasourceUpdate = true;
             this.Napló_tábla.TabIndex = 204;
+            this.Napló_tábla.CellDoubleClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.Napló_tábla_CellDoubleClick);
             // 
             // Listáz
             // 
@@ -1266,38 +1300,6 @@ namespace Villamos
             this.BtnSúgó.UseVisualStyleBackColor = true;
             this.BtnSúgó.Click += new System.EventHandler(this.BtnSúgó_Click);
             // 
-            // tableLayoutPanel1
-            // 
-            this.tableLayoutPanel1.ColumnCount = 2;
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 24.59893F));
-            this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 75.40107F));
-            this.tableLayoutPanel1.Controls.Add(this.Label35, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.KiFelhasználás, 1, 6);
-            this.tableLayoutPanel1.Controls.Add(this.Label36, 0, 6);
-            this.tableLayoutPanel1.Controls.Add(this.KiMennyiség, 1, 5);
-            this.tableLayoutPanel1.Controls.Add(this.KiMegnevezés, 1, 4);
-            this.tableLayoutPanel1.Controls.Add(this.KiHonnanRaktár, 1, 0);
-            this.tableLayoutPanel1.Controls.Add(this.Kiazonosító, 1, 2);
-            this.tableLayoutPanel1.Controls.Add(this.KiKészlet, 1, 3);
-            this.tableLayoutPanel1.Controls.Add(this.Label33, 0, 1);
-            this.tableLayoutPanel1.Controls.Add(this.Label27, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.Label32, 0, 3);
-            this.tableLayoutPanel1.Controls.Add(this.KiHovaRaktár, 1, 1);
-            this.tableLayoutPanel1.Controls.Add(this.Label28, 0, 4);
-            this.tableLayoutPanel1.Controls.Add(this.Label26, 0, 5);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(10, 15);
-            this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 7;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 35F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(748, 250);
-            this.tableLayoutPanel1.TabIndex = 228;
-            // 
             // Ablak_Rezsi
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(9F, 20F);
@@ -1334,11 +1336,11 @@ namespace Villamos
             this.TabPage5.ResumeLayout(false);
             this.TabPage5.PerformLayout();
             this.TabPage6.ResumeLayout(false);
+            this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
             this.TabPage7.ResumeLayout(false);
             this.TabPage7.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Napló_tábla)).EndInit();
-            this.tableLayoutPanel1.ResumeLayout(false);
-            this.tableLayoutPanel1.PerformLayout();
             this.ResumeLayout(false);
 
         }

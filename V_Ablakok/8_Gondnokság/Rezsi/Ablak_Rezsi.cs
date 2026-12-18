@@ -586,6 +586,14 @@ namespace Villamos
             Azonosító.Text = Törzs_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
         }
 
+        private void Törzs_tábla_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            Fényazonosító.Text = Törzs_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+            Azonosító.Text = Törzs_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+            TárAzonosító.Text = Törzs_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+        }
+
         private void Törzs_tábla_CellFormatting(object sender, DataGridViewCellFormattingEventArgs e)
         {
             if (Törzs_tábla.RowCount < 1) return;
@@ -1240,15 +1248,13 @@ namespace Villamos
             }
         }
 
-        private void Tábla_CellClick(object sender, DataGridViewCellEventArgs e)
+        private void Tábla_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
         {
-            {
-                if (e.RowIndex < 0)
-                    return;
-                Fényazonosító.Text = Tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
-                Azonosító.Text = Tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
-                TárAzonosító.Text = Tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
-            }
+            if (e.RowIndex < 0)
+                return;
+            Fényazonosító.Text = Tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+            Azonosító.Text = Tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+            TárAzonosító.Text = Tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
         }
         #endregion
 
@@ -1580,7 +1586,7 @@ namespace Villamos
                 KézNapló.Nagybetűs(Cmbtelephely.Text.Trim(), Dátumtól.Value.Year);
 
                 Napló_tábla.Visible = false;
-                Tár_tábla.CleanFilterAndSort();
+                Napló_tábla.CleanFilterAndSort();
                 NaplóTáblaFejléc();
                 NaplóTáblaTartalom();
                 Napló_tábla.DataSource = AdatTáblaNapló;
@@ -1736,5 +1742,15 @@ namespace Villamos
                 MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
+
+        private void Napló_tábla_CellDoubleClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+            Fényazonosító.Text = Napló_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+            Azonosító.Text = Napló_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+            TárAzonosító.Text = Napló_tábla.Rows[e.RowIndex].Cells[0].Value.ToString();
+        }
+
+
     }
 }
