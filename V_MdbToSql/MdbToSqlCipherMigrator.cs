@@ -1,12 +1,8 @@
-﻿using Microsoft.Data.Sqlite;
+﻿//using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Data.OleDb;
-using System.Windows.Forms;
 using Villamos.Adatszerkezet;
-using Villamos.Kezelők;
-using MyA = Adatbázis;
 
 namespace Villamos
 {
@@ -23,34 +19,34 @@ namespace Villamos
         /// <param name="sqlite"></param>
         public static void EgyTáblaMigrálása(Sql_Működés MdbAdat, Sql_Működés SqLiteAdat)
         {
-            try
-            {
-                connStrMdb = $"Provider=Microsoft.Jet.OLEDB.4.0;Data Source='{MdbAdat.Fájl}';Jet OLEDB:Database Password={MdbAdat.Jelszó};";
-                connStrSqLite = $"Data Source={SqLiteAdat.Fájl};Password={SqLiteAdat.Jelszó};";
-                using (OleDbConnection mdb = new OleDbConnection(connStrMdb))
-                {
-                    //megnyitjuk az Mdb fájlt 
-                    mdb.Open();
+            //try
+            //{
+            //    connStrMdb = $"Provider=Microsoft.Jet.OLEDB.4.0;Data Source='{MdbAdat.Fájl}';Jet OLEDB:Database Password={MdbAdat.Jelszó};";
+            //    connStrSqLite = $"Data Source={SqLiteAdat.Fájl};Password={SqLiteAdat.Jelszó};";
+            //    using (OleDbConnection mdb = new OleDbConnection(connStrMdb))
+            //    {
+            //        //megnyitjuk az Mdb fájlt 
+            //        mdb.Open();
 
-                    using (SqliteConnection sqlite = new SqliteConnection(connStrSqLite))
-                    {
-                        sqlite.Open();
-                        MásolTábla(mdb, sqlite, MdbAdat, SqLiteAdat);
+            //        using (SqliteConnection sqlite = new SqliteConnection(connStrSqLite))
+            //        {
+            //            sqlite.Open();
+            //            MásolTábla(mdb, sqlite, MdbAdat, SqLiteAdat);
 
-                        sqlite.Close();
-                    }
-                    mdb.Close();
-                }
-            }
-            catch (HibásBevittAdat ex)
-            {
-                MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                HibaNapló.Log(ex.Message, "EgyTáblaMigrálása", ex.StackTrace, ex.Source, ex.HResult);
-                MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            //            sqlite.Close();
+            //        }
+            //        mdb.Close();
+            //    }
+            //}
+            //catch (HibásBevittAdat ex)
+            //{
+            //    MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
+            //catch (Exception ex)
+            //{
+            //    HibaNapló.Log(ex.Message, "EgyTáblaMigrálása", ex.StackTrace, ex.Source, ex.HResult);
+            //    MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
         }
 
 
@@ -65,70 +61,70 @@ namespace Villamos
         /// <param name="sqlite"></param>
         /// <param name="forrasTabla"></param>
         /// <param name="celTabla"></param>
-        private static void MásolTábla(OleDbConnection mdb, SqliteConnection sqlite, Sql_Működés Forrás, Sql_Működés Cél)
-        {
-            try
-            {
-                Sql_Kezelő_Áttöltés Kéz = new Sql_Kezelő_Áttöltés();
-                using (var adapter = new OleDbDataAdapter($"SELECT * FROM [{Forrás.Tábla}]", mdb))
-                {
-                    DataTable dt = new DataTable();
-                    adapter.Fill(dt);
+        //private static void MásolTábla(OleDbConnection mdb, SqliteConnection sqlite, Sql_Működés Forrás, Sql_Működés Cél)
+        //{
+        //    try
+        //    {
+        //        Sql_Kezelő_Áttöltés Kéz = new Sql_Kezelő_Áttöltés();
+        //        using (var adapter = new OleDbDataAdapter($"SELECT * FROM [{Forrás.Tábla}]", mdb))
+        //        {
+        //            DataTable dt = new DataTable();
+        //            adapter.Fill(dt);
 
-                    var mdbSchema = GetDataTableSchema(dt);
+        //            var mdbSchema = GetDataTableSchema(dt);
 
-                    bool letezik = MyA.SqLite_TáblaVan(sqlite, Cél.Tábla);
+        //            bool letezik = MyA.SqLite_TáblaVan(sqlite, Cél.Tábla);
 
-                    if (letezik)
-                    {
-                        Dictionary<string, string> sqliteSchema = GetSqliteSchema(sqlite, Cél.Tábla);
+        //            if (letezik)
+        //            {
+        //                Dictionary<string, string> sqliteSchema = GetSqliteSchema(sqlite, Cél.Tábla);
 
-                        if (SchemaEgyezik(sqliteSchema, mdbSchema))
-                        {
-                            // ---- CSAK HOZZÁFŰZÜNK ----
-                            InsertData(sqlite, Cél.Tábla, dt);
-                            Kéz.Rögzítés(Forrás);
-                            MessageBox.Show("A tábla és az adatok másolása megtörtént.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            return;
-                        }
-                        else
-                        {
+        //                if (SchemaEgyezik(sqliteSchema, mdbSchema))
+        //                {
+        //                    // ---- CSAK HOZZÁFŰZÜNK ----
+        //                    InsertData(sqlite, Cél.Tábla, dt);
+        //                    Kéz.Rögzítés(Forrás);
+        //                    MessageBox.Show("A tábla és az adatok másolása megtörtént.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //                    return;
+        //                }
+        //                else
+        //                {
 
-                            DialogResult válasz = MessageBox.Show(
-                                $@"A(z) '{Cél.Tábla}' SQLite tábla létezik, de az adatszerkezete nem egyezik az MDB '{Forrás.Tábla}' táblával.\n Kényszerítjük az adatok betöltését? ",
-                                "A migrálás kérdéses sikerű.", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
-                            if (válasz == DialogResult.Yes)
-                            {
-                                InsertData(sqlite, Cél.Tábla, dt);
-                                Kéz.Rögzítés(Forrás);
-                                MessageBox.Show("A tábla és az adatok másolása megtörtént.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                return;
-                            }
-                            else
-                            {
-                                MessageBox.Show("A migrálás megszakítva.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                                return;
-                            }
-                        }
-                    }
+        //                    DialogResult válasz = MessageBox.Show(
+        //                        $@"A(z) '{Cél.Tábla}' SQLite tábla létezik, de az adatszerkezete nem egyezik az MDB '{Forrás.Tábla}' táblával.\n Kényszerítjük az adatok betöltését? ",
+        //                        "A migrálás kérdéses sikerű.", MessageBoxButtons.YesNo, MessageBoxIcon.Error);
+        //                    if (válasz == DialogResult.Yes)
+        //                    {
+        //                        InsertData(sqlite, Cél.Tábla, dt);
+        //                        Kéz.Rögzítés(Forrás);
+        //                        MessageBox.Show("A tábla és az adatok másolása megtörtént.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //                        return;
+        //                    }
+        //                    else
+        //                    {
+        //                        MessageBox.Show("A migrálás megszakítva.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //                        return;
+        //                    }
+        //                }
+        //            }
 
-                    // Ha idáig eljutunk, létre kell hozni a táblát
-                    CreateSqliteTable(sqlite, Cél, dt);
-                    InsertData(sqlite, Cél.Tábla, dt);
-                    Kéz.Rögzítés(Forrás);
-                    MessageBox.Show("A tábla és az adatok másolása megtörtént.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-            }
-            catch (HibásBevittAdat ex)
-            {
-                MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                HibaNapló.Log(ex.Message, "MásolTábla", ex.StackTrace, ex.Source, ex.HResult);
-                MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
-        }
+        //            // Ha idáig eljutunk, létre kell hozni a táblát
+        //            CreateSqliteTable(sqlite, Cél, dt);
+        //            InsertData(sqlite, Cél.Tábla, dt);
+        //            Kéz.Rögzítés(Forrás);
+        //            MessageBox.Show("A tábla és az adatok másolása megtörtént.", "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //        }
+        //    }
+        //    catch (HibásBevittAdat ex)
+        //    {
+        //        MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        HibaNapló.Log(ex.Message, "MásolTábla", ex.StackTrace, ex.Source, ex.HResult);
+        //        MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        //    }
+        //}
 
 
         /// <summary>
@@ -155,21 +151,21 @@ namespace Villamos
         }
 
 
-        private static Dictionary<string, string> GetSqliteSchema(SqliteConnection sqlite, string tableName)
-        {
-            var result = new Dictionary<string, string>();
-            using (var cmd = new SqliteCommand($"PRAGMA table_info([{tableName}]);", sqlite))
-            using (var rdr = cmd.ExecuteReader())
-            {
-                while (rdr.Read())
-                {
-                    string name = rdr["name"].ToString().ToUpper();
-                    string type = rdr["type"].ToString().ToUpper();
-                    result[name] = type;
-                }
-            }
-            return result;
-        }
+        //private static Dictionary<string, string> GetSqliteSchema(SqliteConnection sqlite, string tableName)
+        //{
+        //    var result = new Dictionary<string, string>();
+        //    using (var cmd = new SqliteCommand($"PRAGMA table_info([{tableName}]);", sqlite))
+        //    using (var rdr = cmd.ExecuteReader())
+        //    {
+        //        while (rdr.Read())
+        //        {
+        //            string name = rdr["name"].ToString().ToUpper();
+        //            string type = rdr["type"].ToString().ToUpper();
+        //            result[name] = type;
+        //        }
+        //    }
+        //    return result;
+        //}
 
 
         private static Dictionary<string, string> GetDataTableSchema(DataTable dt)
@@ -183,87 +179,87 @@ namespace Villamos
         }
 
 
-        private static void CreateSqliteTable(SqliteConnection sqlite, Sql_Működés Cél, DataTable dt)
-        {
-            List<string> oszlopok = new List<string>();
-            foreach (DataColumn col in dt.Columns)
-            {
-                string tipus = col.DataType.ToTypeString();
-                oszlopok.Add($"[{col.ColumnName}] {tipus}");
-            }
+        //private static void CreateSqliteTable(SqliteConnection sqlite, Sql_Működés Cél, DataTable dt)
+        //{
+        //    List<string> oszlopok = new List<string>();
+        //    foreach (DataColumn col in dt.Columns)
+        //    {
+        //        string tipus = col.DataType.ToTypeString();
+        //        oszlopok.Add($"[{col.ColumnName}] {tipus}");
+        //    }
 
-            string sql = $"CREATE TABLE [{Cél.Tábla}] ({string.Join(",", oszlopok)});";
-            using (var cmd = new SqliteCommand(sql, sqlite))
-            {
-                cmd.ExecuteNonQuery();
-            }
+        //    string sql = $"CREATE TABLE [{Cél.Tábla}] ({string.Join(",", oszlopok)});";
+        //    using (var cmd = new SqliteCommand(sql, sqlite))
+        //    {
+        //        cmd.ExecuteNonQuery();
+        //    }
 
-            Sql_Kezelő_Működés Kéz = new Sql_Kezelő_Működés();
-            Kéz.Döntés(Cél);
-        }
-
-
+        //    Sql_Kezelő_Működés Kéz = new Sql_Kezelő_Működés();
+        //    Kéz.Döntés(Cél);
+        //}
 
 
 
-        private static void InsertData(SqliteConnection sqlite, string tablaNev, DataTable dt)
-        {
-            if (dt.Rows.Count == 0) return;
 
-            List<string> columns = new List<string>();
-            List<string> values = new List<string>();
-            foreach (DataColumn col in dt.Columns)
-            {
-                columns.Add($"[{col.ColumnName}]");
-                values.Add($"@{col.ColumnName}");
-            }
 
-            string sql = $"INSERT INTO [{tablaNev}] ({string.Join(",", columns)}) VALUES ({string.Join(",", values)});";
+        //private static void InsertData(SqliteConnection sqlite, string tablaNev, DataTable dt)
+        //{
+        //    if (dt.Rows.Count == 0) return;
 
-            using (var tran = sqlite.BeginTransaction())
-            {
-                using (var cmd = new SqliteCommand(sql, sqlite, tran))
-                {
-                    // Paraméterek előkészítése
-                    foreach (DataColumn col in dt.Columns)
-                    {
-                        var param = cmd.CreateParameter();
-                        param.ParameterName = "@" + col.ColumnName;
-                        cmd.Parameters.Add(param);
-                    }
+        //    List<string> columns = new List<string>();
+        //    List<string> values = new List<string>();
+        //    foreach (DataColumn col in dt.Columns)
+        //    {
+        //        columns.Add($"[{col.ColumnName}]");
+        //        values.Add($"@{col.ColumnName}");
+        //    }
 
-                    foreach (DataRow row in dt.Rows)
-                    {
-                        foreach (DataColumn col in dt.Columns)
-                        {
-                            object value = row[col];
+        //    string sql = $"INSERT INTO [{tablaNev}] ({string.Join(",", columns)}) VALUES ({string.Join(",", values)});";
 
-                            // --- DÁTUM KEZELÉS FINOMÍTÁSA ---
-                            if (value is DateTime dtValue)
-                            {
-                                // Ha az időrész pontosan éjfél (00:00:00), akkor csak dátumot mentünk
-                                if (dtValue.TimeOfDay.TotalSeconds == 0)
-                                {
-                                    cmd.Parameters["@" + col.ColumnName].Value = dtValue.ToString("yyyy-MM-dd");
-                                }
-                                else
-                                {
-                                    // Ha van benne időinformáció, akkor másodperc pontossággal mentjük
-                                    cmd.Parameters["@" + col.ColumnName].Value = dtValue.ToString("yyyy-MM-dd HH:mm:ss");
-                                }
-                            }
-                            else
-                            {
-                                // Minden más típus marad az eredeti
-                                cmd.Parameters["@" + col.ColumnName].Value = value ?? DBNull.Value;
-                            }
-                        }
-                        cmd.ExecuteNonQuery();
-                    }
-                }
-                tran.Commit();
-            }
-        }
+        //    using (var tran = sqlite.BeginTransaction())
+        //    {
+        //        using (var cmd = new SqliteCommand(sql, sqlite, tran))
+        //        {
+        //            // Paraméterek előkészítése
+        //            foreach (DataColumn col in dt.Columns)
+        //            {
+        //                var param = cmd.CreateParameter();
+        //                param.ParameterName = "@" + col.ColumnName;
+        //                cmd.Parameters.Add(param);
+        //            }
+
+        //            foreach (DataRow row in dt.Rows)
+        //            {
+        //                foreach (DataColumn col in dt.Columns)
+        //                {
+        //                    object value = row[col];
+
+        //                    // --- DÁTUM KEZELÉS FINOMÍTÁSA ---
+        //                    if (value is DateTime dtValue)
+        //                    {
+        //                        // Ha az időrész pontosan éjfél (00:00:00), akkor csak dátumot mentünk
+        //                        if (dtValue.TimeOfDay.TotalSeconds == 0)
+        //                        {
+        //                            cmd.Parameters["@" + col.ColumnName].Value = dtValue.ToString("yyyy-MM-dd");
+        //                        }
+        //                        else
+        //                        {
+        //                            // Ha van benne időinformáció, akkor másodperc pontossággal mentjük
+        //                            cmd.Parameters["@" + col.ColumnName].Value = dtValue.ToString("yyyy-MM-dd HH:mm:ss");
+        //                        }
+        //                    }
+        //                    else
+        //                    {
+        //                        // Minden más típus marad az eredeti
+        //                        cmd.Parameters["@" + col.ColumnName].Value = value ?? DBNull.Value;
+        //                    }
+        //                }
+        //                cmd.ExecuteNonQuery();
+        //            }
+        //        }
+        //        tran.Commit();
+        //    }
+        //}
 
     }
 }

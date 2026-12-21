@@ -1,4 +1,4 @@
-﻿using SQLite.CodeFirst;
+﻿//using SQLite.CodeFirst;
 using System.ComponentModel.DataAnnotations;
 using System.Data.Entity;
 
@@ -40,15 +40,15 @@ namespace Villamos.Adatszerkezet
     public class Context_Bejelentkezés_Oldalak : DbContext
     {
         // A konstruktorban megadjuk a kapcsolat nevét az App.config-ból
-        public Context_Bejelentkezés_Oldalak() : base("SajátSqliteKapcsolat") { }
+        //public Context_Bejelentkezés_Oldalak() : base("SajátSqliteKapcsolat") { }
 
-        public DbSet<Adat_Belépés_Oldalak> Oldalak { get; set; }
+        //public DbSet<Adat_Belépés_Oldalak> Oldalak { get; set; }
 
-        protected override void OnModelCreating(DbModelBuilder modelBuilder)
-        {
-            // Ez a sor aktiválja az automatikus táblalétrehozást SQLite-hoz
-            var sqliteConnectionInitializer = new SqliteCreateDatabaseIfNotExists<Context_Bejelentkezés_Oldalak>(modelBuilder);
-            Database.SetInitializer(sqliteConnectionInitializer);
-        }
+        //protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        //{
+        //    // Ez a sor aktiválja az automatikus táblalétrehozást SQLite-hoz
+        //    var sqliteConnectionInitializer = new SqliteCreateDatabaseIfNotExists<Context_Bejelentkezés_Oldalak>(modelBuilder);
+        //    Database.SetInitializer(sqliteConnectionInitializer);
+        //}
     }
 }

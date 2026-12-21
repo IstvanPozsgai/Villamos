@@ -1,11 +1,9 @@
-﻿using Microsoft.Data.Sqlite;
+﻿//using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Villamos.Adatszerkezet;
-using MyA = Adatbázis;
 
 namespace Villamos.Kezelők
 {
@@ -17,8 +15,8 @@ namespace Villamos.Kezelők
 
         public SQL_Kezelő_Belépés_Users()
         {
-            if (!File.Exists(hely)) Tábla_Létrehozás();
-            if (!MyA.SqLite_ABvanTábla(hely, jelszó, táblanév)) Tábla_Létrehozás();
+            //if (!File.Exists(hely)) Tábla_Létrehozás();
+            //if (!MyA.SqLite_ABvanTábla(hely, jelszó, táblanév)) Tábla_Létrehozás();
         }
 
         public void Tábla_Létrehozás()
@@ -39,7 +37,7 @@ namespace Villamos.Kezelők
                                 GlobalAdmin INTEGER, 
                                 TelepAdmin INTEGER
                                 );";
-                MyA.SqLite_TáblaLétrehozás(hely.KönyvSzerk(), jelszó, szöveg);
+                //MyA.SqLite_TáblaLétrehozás(hely.KönyvSzerk(), jelszó, szöveg);
             }
             catch (HibásBevittAdat ex)
             {
@@ -55,32 +53,32 @@ namespace Villamos.Kezelők
         public List<Adat_Bejelentkezés_Users> Lista_Adatok()
         {
             List<Adat_Bejelentkezés_Users> Adatok = new List<Adat_Bejelentkezés_Users>();
-            try
-            {
-                Adatok = MyA.Lista_Adatok(hely, jelszó, táblanév, rekord => new Adat_Bejelentkezés_Users(
-                                        rekord["UserId"].ToÉrt_Int(),
-                                        rekord["UserName"].ToStrTrim(),
-                                        rekord["WinUserName"].ToStrTrim(),
-                                        rekord["Dolgozószám"].ToStrTrim(),
-                                        rekord["Password"].ToStrTrim(),
-                                        rekord["Dátum"].ToÉrt_DaTeTime(),
-                                        rekord["Frissít"].ToÉrt_Bool(),
-                                        rekord["Törölt"].ToÉrt_Bool(),
-                                        rekord["Szervezetek"].ToStrTrim(),
-                                        rekord["Szervezet"].ToStrTrim(),
-                                        rekord["GlobalAdmin"].ToÉrt_Bool(),
-                                        rekord["TelepAdmin"].ToÉrt_Bool()
-                                          ));
-            }
-            catch (HibásBevittAdat ex)
-            {
-                MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
-                MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            //try
+            //{
+            //    Adatok = MyA.Lista_Adatok(hely, jelszó, táblanév, rekord => new Adat_Bejelentkezés_Users(
+            //                            rekord["UserId"].ToÉrt_Int(),
+            //                            rekord["UserName"].ToStrTrim(),
+            //                            rekord["WinUserName"].ToStrTrim(),
+            //                            rekord["Dolgozószám"].ToStrTrim(),
+            //                            rekord["Password"].ToStrTrim(),
+            //                            rekord["Dátum"].ToÉrt_DaTeTime(),
+            //                            rekord["Frissít"].ToÉrt_Bool(),
+            //                            rekord["Törölt"].ToÉrt_Bool(),
+            //                            rekord["Szervezetek"].ToStrTrim(),
+            //                            rekord["Szervezet"].ToStrTrim(),
+            //                            rekord["GlobalAdmin"].ToÉrt_Bool(),
+            //                            rekord["TelepAdmin"].ToÉrt_Bool()
+            //                              ));
+            //}
+            //catch (HibásBevittAdat ex)
+            //{
+            //    MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
+            //catch (Exception ex)
+            //{
+            //    HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
+            //    MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
             return Adatok;
         }
 
@@ -88,28 +86,28 @@ namespace Villamos.Kezelők
         {
             try
             {
-                string pword = Adat.Password;
-                if (Adat.Password.Trim() == "") pword = "123456";
-                bool frissít = true; //első rögzítéskor alapból előírjuk a jelszó megváltoztatását
+                //string pword = Adat.Password;
+                //if (Adat.Password.Trim() == "") pword = "123456";
+                //bool frissít = true; //első rögzítéskor alapból előírjuk a jelszó megváltoztatását
 
-                string szöveg = $"INSERT INTO {táblanév} ( UserName, WinUserName, Dolgozószám, Password, Dátum, Frissít, Törölt, Szervezetek, Szervezet, GlobalAdmin, TelepAdmin) VALUES ";
-                szöveg += $@"( @UserName, @WinUserName, @Dolgozószám, @Password, @Dátum, @Frissít, @Törölt, @Szervezetek, @Szervezet, @GlobalAdmin, @TelepAdmin)";
+                //string szöveg = $"INSERT INTO {táblanév} ( UserName, WinUserName, Dolgozószám, Password, Dátum, Frissít, Törölt, Szervezetek, Szervezet, GlobalAdmin, TelepAdmin) VALUES ";
+                //szöveg += $@"( @UserName, @WinUserName, @Dolgozószám, @Password, @Dátum, @Frissít, @Törölt, @Szervezetek, @Szervezet, @GlobalAdmin, @TelepAdmin)";
 
-                SqliteCommand cmd = new SqliteCommand(szöveg);
+                //SqliteCommand cmd = new SqliteCommand(szöveg);
 
-                cmd.Parameters.AddWithValue("@UserName", Adat.UserName);
-                cmd.Parameters.AddWithValue("@WinUserName", Adat.WinUserName);
-                cmd.Parameters.AddWithValue("@Dolgozószám", Adat.Dolgozószám);
-                cmd.Parameters.AddWithValue("@Password", Adat.Password);
-                cmd.Parameters.AddWithValue("@Dátum", Adat.Dátum);
-                cmd.Parameters.AddWithValue("@Frissít", frissít);
-                cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
-                cmd.Parameters.AddWithValue("@Szervezetek", Adat.Szervezetek);
-                cmd.Parameters.AddWithValue("@Szervezet", Adat.Szervezet);
-                cmd.Parameters.AddWithValue("@GlobalAdmin", Adat.GlobalAdmin);
-                cmd.Parameters.AddWithValue("@TelepAdmin", Adat.TelepAdmin);
+                //cmd.Parameters.AddWithValue("@UserName", Adat.UserName);
+                //cmd.Parameters.AddWithValue("@WinUserName", Adat.WinUserName);
+                //cmd.Parameters.AddWithValue("@Dolgozószám", Adat.Dolgozószám);
+                //cmd.Parameters.AddWithValue("@Password", Adat.Password);
+                //cmd.Parameters.AddWithValue("@Dátum", Adat.Dátum);
+                //cmd.Parameters.AddWithValue("@Frissít", frissít);
+                //cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
+                //cmd.Parameters.AddWithValue("@Szervezetek", Adat.Szervezetek);
+                //cmd.Parameters.AddWithValue("@Szervezet", Adat.Szervezet);
+                //cmd.Parameters.AddWithValue("@GlobalAdmin", Adat.GlobalAdmin);
+                //cmd.Parameters.AddWithValue("@TelepAdmin", Adat.TelepAdmin);
 
-                MyA.SqLite_Módosítás(hely, jelszó, cmd);
+                //MyA.SqLite_Módosítás(hely, jelszó, cmd);
             }
             catch (HibásBevittAdat ex)
             {
@@ -140,22 +138,22 @@ namespace Villamos.Kezelők
                 szöveg += $@"TelepAdmin=@TelepAdmin ";
                 szöveg += $@"WHERE UserId=@UserId;";
 
-                SqliteCommand cmd = new SqliteCommand(szöveg);
+                //SqliteCommand cmd = new SqliteCommand(szöveg);
 
-                cmd.Parameters.AddWithValue("@UserId", Adat.UserId);
-                cmd.Parameters.AddWithValue("@UserName", Adat.UserName);
-                cmd.Parameters.AddWithValue("@WinUserName", Adat.WinUserName);
-                cmd.Parameters.AddWithValue("@Dolgozószám", Adat.Dolgozószám);
-                cmd.Parameters.AddWithValue("@Password", Adat.Password);
-                cmd.Parameters.AddWithValue("@Dátum", Adat.Dátum);
-                cmd.Parameters.AddWithValue("@Frissít", Adat.Frissít);
-                cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
-                cmd.Parameters.AddWithValue("@Szervezetek", Adat.Szervezetek);
-                cmd.Parameters.AddWithValue("@Szervezet", Adat.Szervezet);
-                cmd.Parameters.AddWithValue("@GlobalAdmin", Adat.GlobalAdmin);
-                cmd.Parameters.AddWithValue("@TelepAdmin", Adat.TelepAdmin);
+                //cmd.Parameters.AddWithValue("@UserId", Adat.UserId);
+                //cmd.Parameters.AddWithValue("@UserName", Adat.UserName);
+                //cmd.Parameters.AddWithValue("@WinUserName", Adat.WinUserName);
+                //cmd.Parameters.AddWithValue("@Dolgozószám", Adat.Dolgozószám);
+                //cmd.Parameters.AddWithValue("@Password", Adat.Password);
+                //cmd.Parameters.AddWithValue("@Dátum", Adat.Dátum);
+                //cmd.Parameters.AddWithValue("@Frissít", Adat.Frissít);
+                //cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
+                //cmd.Parameters.AddWithValue("@Szervezetek", Adat.Szervezetek);
+                //cmd.Parameters.AddWithValue("@Szervezet", Adat.Szervezet);
+                //cmd.Parameters.AddWithValue("@GlobalAdmin", Adat.GlobalAdmin);
+                //cmd.Parameters.AddWithValue("@TelepAdmin", Adat.TelepAdmin);
 
-                MyA.SqLite_Módosítás(hely, jelszó, cmd);
+                //MyA.SqLite_Módosítás(hely, jelszó, cmd);
             }
             catch (HibásBevittAdat ex)
             {
@@ -200,14 +198,14 @@ namespace Villamos.Kezelők
                 szöveg += $@"Frissít=@Frissít ";
                 szöveg += $@"WHERE UserId=@UserId";
 
-                SqliteCommand cmd = new SqliteCommand(szöveg);
+                //SqliteCommand cmd = new SqliteCommand(szöveg);
 
-                cmd.Parameters.AddWithValue("@UserId", Adat.UserId);
-                cmd.Parameters.AddWithValue("@Password", Adat.Password);
-                cmd.Parameters.AddWithValue("@Dátum", Adat.Dátum);
-                cmd.Parameters.AddWithValue("@Frissít", Adat.Frissít);
+                //cmd.Parameters.AddWithValue("@UserId", Adat.UserId);
+                //cmd.Parameters.AddWithValue("@Password", Adat.Password);
+                //cmd.Parameters.AddWithValue("@Dátum", Adat.Dátum);
+                //cmd.Parameters.AddWithValue("@Frissít", Adat.Frissít);
 
-                MyA.SqLite_Módosítás(hely, jelszó, cmd);
+                //MyA.SqLite_Módosítás(hely, jelszó, cmd);
             }
             catch (HibásBevittAdat ex)
             {

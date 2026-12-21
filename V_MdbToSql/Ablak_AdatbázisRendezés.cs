@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data;
-using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Reflection;
@@ -48,7 +47,7 @@ namespace Villamos
             SqlTáblaFrissítés();
             txtCélKönyvtár.Text = $@"{Application.StartupPath}\Főmérnökség\SQL\";
             TxtCélTábla.Text = "Tbl_";
-            FileLista = KézFile.Lista_Adatok();
+            //FileLista = KézFile.Lista_Adatok();
 
             GetKezeloOsztalyok();
             Telephelyekfeltöltése();
@@ -81,36 +80,36 @@ namespace Villamos
         {
             try
             {
-                FileLista = KézFile.Lista_Adatok();
-                DvgFájlok.Rows.Clear();
-                using (OpenFileDialog ofd = new OpenFileDialog())
-                {
-                    ofd.Filter = "MDB fájl (*.mdb)|*.mdb";
-                    ofd.Multiselect = true;
+                //FileLista = KézFile.Lista_Adatok();
+                //DvgFájlok.Rows.Clear();
+                //using (OpenFileDialog ofd = new OpenFileDialog())
+                //{
+                //    ofd.Filter = "MDB fájl (*.mdb)|*.mdb";
+                //    ofd.Multiselect = true;
 
-                    if (ofd.ShowDialog() == DialogResult.OK)
-                    {
-                        foreach (string file in ofd.FileNames)
-                        {
-                            string Könyvtár = System.IO.Path.GetDirectoryName(file);
-                            string Fájlnév = System.IO.Path.GetFileName(file);
-                            string jelszo = MyF.GetPassword(file);
+                //    if (ofd.ShowDialog() == DialogResult.OK)
+                //    {
+                //        foreach (string file in ofd.FileNames)
+                //        {
+                //            string Könyvtár = System.IO.Path.GetDirectoryName(file);
+                //            string Fájlnév = System.IO.Path.GetFileName(file);
+                //            string jelszo = MyF.GetPassword(file);
 
-                            // 1. Sor hozzáadása és az index eltárolása
-                            int rowIndex = DvgFájlok.Rows.Add(Könyvtár, Fájlnév, jelszo);
+                //            // 1. Sor hozzáadása és az index eltárolása
+                //            int rowIndex = DvgFájlok.Rows.Add(Könyvtár, Fájlnév, jelszo);
 
-                            // 2. Ellenőrzés: benne van-e a FileLista-ban?
+                //            // 2. Ellenőrzés: benne van-e a FileLista-ban?
 
-                            bool marLetezik = FileLista.Any(x => x.Fájl == file);
+                //            bool marLetezik = FileLista.Any(x => x.Fájl == file);
 
-                            if (marLetezik)
-                            {
-                                // 3. Színezés (pl. világospiros vagy sárga)
-                                DvgFájlok.Rows[rowIndex].DefaultCellStyle.BackColor = Color.LightCoral;
-                            }
-                        }
-                    }
-                }
+                //            if (marLetezik)
+                //            {
+                //                // 3. Színezés (pl. világospiros vagy sárga)
+                //                DvgFájlok.Rows[rowIndex].DefaultCellStyle.BackColor = Color.LightCoral;
+                //            }
+                //        }
+                //    }
+                //}
             }
             catch (HibásBevittAdat ex)
             {
@@ -314,54 +313,54 @@ namespace Villamos
         {
             try
             {
-                //  Lekéred a listát
-                List<Sql_Működés> Adatok = Kéz.Lista_Adatok();
+                ////  Lekéred a listát
+                //List<Sql_Működés> Adatok = Kéz.Lista_Adatok();
 
-                // 3. Hozzárendeled a DataGridView-hoz
-                SqlTábla.DataSource = null; // Kényszerített frissítéshez néha kell
-                SqlTábla.DataSource = Adatok;
+                //// 3. Hozzárendeled a DataGridView-hoz
+                //SqlTábla.DataSource = null; // Kényszerített frissítéshez néha kell
+                //SqlTábla.DataSource = Adatok;
 
-                // --- 1. MINDENT ELREJTÜNK ELŐSZÖR ---
-                foreach (DataGridViewColumn col in SqlTábla.Columns)
-                {
-                    col.Visible = false;
-                }
+                //// --- 1. MINDENT ELREJTÜNK ELŐSZÖR ---
+                //foreach (DataGridViewColumn col in SqlTábla.Columns)
+                //{
+                //    col.Visible = false;
+                //}
 
-                // Fájlnév (fix vagy tartalom szerinti szélesség)
-                if (SqlTábla.Columns["Könyvtár"] != null)
-                {
-                    SqlTábla.Columns["Könyvtár"].Visible = true;
-                    SqlTábla.Columns["Könyvtár"].HeaderText = "Könyvtár";
-                    SqlTábla.Columns["Könyvtár"].DisplayIndex = 0;
-                    SqlTábla.Columns["Könyvtár"].Width = 150;
-                }
+                //// Fájlnév (fix vagy tartalom szerinti szélesség)
+                //if (SqlTábla.Columns["Könyvtár"] != null)
+                //{
+                //    SqlTábla.Columns["Könyvtár"].Visible = true;
+                //    SqlTábla.Columns["Könyvtár"].HeaderText = "Könyvtár";
+                //    SqlTábla.Columns["Könyvtár"].DisplayIndex = 0;
+                //    SqlTábla.Columns["Könyvtár"].Width = 150;
+                //}
 
-                // Fájlnév (fix vagy tartalom szerinti szélesség)
-                if (SqlTábla.Columns["Fájlnév"] != null)
-                {
-                    SqlTábla.Columns["Fájlnév"].Visible = true;
-                    SqlTábla.Columns["Fájlnév"].HeaderText = "Adatbázis fájl";
-                    SqlTábla.Columns["Fájlnév"].DisplayIndex = 1;
-                    SqlTábla.Columns["Fájlnév"].Width = 150;
-                }
-                // Tábla (az osztályodban "Tábla" néven szerepel)
-                if (SqlTábla.Columns["Tábla"] != null)
-                {
-                    SqlTábla.Columns["Tábla"].Visible = true;
-                    SqlTábla.Columns["Tábla"].HeaderText = "Tábla név";
-                    SqlTábla.Columns["Tábla"].Width = 200;
-                    SqlTábla.Columns["Tábla"].DisplayIndex = 2;
-                }
+                //// Fájlnév (fix vagy tartalom szerinti szélesség)
+                //if (SqlTábla.Columns["Fájlnév"] != null)
+                //{
+                //    SqlTábla.Columns["Fájlnév"].Visible = true;
+                //    SqlTábla.Columns["Fájlnév"].HeaderText = "Adatbázis fájl";
+                //    SqlTábla.Columns["Fájlnév"].DisplayIndex = 1;
+                //    SqlTábla.Columns["Fájlnév"].Width = 150;
+                //}
+                //// Tábla (az osztályodban "Tábla" néven szerepel)
+                //if (SqlTábla.Columns["Tábla"] != null)
+                //{
+                //    SqlTábla.Columns["Tábla"].Visible = true;
+                //    SqlTábla.Columns["Tábla"].HeaderText = "Tábla név";
+                //    SqlTábla.Columns["Tábla"].Width = 200;
+                //    SqlTábla.Columns["Tábla"].DisplayIndex = 2;
+                //}
 
-                // Jelszó
-                if (SqlTábla.Columns["Jelszó"] != null)
-                {
-                    SqlTábla.Columns["Jelszó"].Visible = true;
-                    SqlTábla.Columns["Jelszó"].HeaderText = "Jelszó";
-                    SqlTábla.Columns["Jelszó"].Width = 100;
-                    SqlTábla.Columns["Jelszó"].DisplayIndex = 3;
+                //// Jelszó
+                //if (SqlTábla.Columns["Jelszó"] != null)
+                //{
+                //    SqlTábla.Columns["Jelszó"].Visible = true;
+                //    SqlTábla.Columns["Jelszó"].HeaderText = "Jelszó";
+                //    SqlTábla.Columns["Jelszó"].Width = 100;
+                //    SqlTábla.Columns["Jelszó"].DisplayIndex = 3;
 
-                }
+                //}
             }
             catch (HibásBevittAdat ex)
             {
@@ -396,22 +395,22 @@ namespace Villamos
 
         private void SqlTáblaSzerkezet()
         {
-            try
-            {
-                LstSqlMezők.Items.Clear();
-                if (SqLitekönyvtár == string.Empty || SqLitefájl == string.Empty || SqLitejelszó == string.Empty || SqLitetábla == string.Empty) return;
-                LstSqlMezők.Items.AddRange(MyA.SqLite_ABMezők($@"{SqLitekönyvtár}\{SqLitefájl}", SqLitejelszó, SqLitetábla).ToArray());
+            //try
+            //{
+            //    LstSqlMezők.Items.Clear();
+            //    if (SqLitekönyvtár == string.Empty || SqLitefájl == string.Empty || SqLitejelszó == string.Empty || SqLitetábla == string.Empty) return;
+            //    LstSqlMezők.Items.AddRange(MyA.SqLite_ABMezők($@"{SqLitekönyvtár}\{SqLitefájl}", SqLitejelszó, SqLitetábla).ToArray());
 
-            }
-            catch (HibásBevittAdat ex)
-            {
-                MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
-                MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            //}
+            //catch (HibásBevittAdat ex)
+            //{
+            //    MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
+            //catch (Exception ex)
+            //{
+            //    HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
+            //    MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
         }
 
         private void SqlAdatokMezőbeírása()
@@ -613,10 +612,10 @@ namespace Villamos
                 TxtHely.Text = elérésiÚt;
                 if (FájlJelszó != null) SqLitejelszó = FájlJelszó.GetValue(példány)?.ToString();
                 if (Fájltábla != null) SqLitetábla = Fájltábla.GetValue(példány)?.ToString();
-                SqlAdatokMezőbeírása();
-                Sql_Működés SqLiteAdat = new Sql_Működés { Fájl = elérésiÚt, Jelszó = SqLitejelszó, Tábla = SqLitetábla };
-                Kéz.Döntés(SqLiteAdat);
-                SqlTáblaFrissítés();
+                //SqlAdatokMezőbeírása();
+                //Sql_Működés SqLiteAdat = new Sql_Működés { Fájl = elérésiÚt, Jelszó = SqLitejelszó, Tábla = SqLitetábla };
+                //Kéz.Döntés(SqLiteAdat);
+                //SqlTáblaFrissítés();
             }
             catch (HibásBevittAdat ex)
             {
@@ -668,10 +667,10 @@ namespace Villamos
                         TxtHely.Text = elérésiÚt;
                         if (FájlJelszó != null) SqLitejelszó = FájlJelszó.GetValue(példány)?.ToString();
                         if (Fájltábla != null) SqLitetábla = Fájltábla.GetValue(példány)?.ToString();
-                        SqlAdatokMezőbeírása();
-                        Sql_Működés SqLiteAdat = new Sql_Működés { Fájl = elérésiÚt, Jelszó = SqLitejelszó, Tábla = SqLitetábla };
-                        Kéz.Döntés(SqLiteAdat);
-                        SqlTáblaFrissítés();
+                        //SqlAdatokMezőbeírása();
+                        //Sql_Működés SqLiteAdat = new Sql_Működés { Fájl = elérésiÚt, Jelszó = SqLitejelszó, Tábla = SqLitetábla };
+                        //Kéz.Döntés(SqLiteAdat);
+                        //SqlTáblaFrissítés();
                     }
                 }
             }

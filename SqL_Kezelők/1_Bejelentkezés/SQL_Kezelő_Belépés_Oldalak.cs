@@ -1,11 +1,10 @@
-﻿using Microsoft.Data.Sqlite;
+﻿//using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
 using Villamos.Adatszerkezet;
-using MyA = Adatbázis;
 
 namespace Villamos.Kezelők
 {
@@ -18,7 +17,7 @@ namespace Villamos.Kezelők
         public SQL_Kezelő_Belépés_Oldalak()
         {
             if (!File.Exists(hely)) Tábla_Létrehozás();
-            if (!MyA.SqLite_ABvanTábla(hely, jelszó, táblanév)) Tábla_Létrehozás();
+            //if (!MyA.SqLite_ABvanTábla(hely, jelszó, táblanév)) Tábla_Létrehozás();
         }
 
         public void Tábla_Létrehozás()
@@ -33,7 +32,7 @@ namespace Villamos.Kezelők
                                 Látható INTEGER, 
                                 Törölt INTEGER
                                 );";
-                MyA.SqLite_TáblaLétrehozás(hely.KönyvSzerk(), jelszó, szöveg);
+                //MyA.SqLite_TáblaLétrehozás(hely.KönyvSzerk(), jelszó, szöveg);
             }
             catch (HibásBevittAdat ex)
             {
@@ -49,26 +48,26 @@ namespace Villamos.Kezelők
         public List<Adat_Belépés_Oldalak> Lista_Adatok()
         {
             List<Adat_Belépés_Oldalak> Adatok = new List<Adat_Belépés_Oldalak>();
-            try
-            {
-                Adatok = MyA.Lista_Adatok(hely, jelszó, táblanév, rekord => new Adat_Belépés_Oldalak(
-                                        rekord["OldalId"].ToÉrt_Int(),
-                                        rekord["FromName"].ToStrTrim(),
-                                        rekord["MenuName"].ToStrTrim(),
-                                        rekord["MenuFelirat"].ToStrTrim(),
-                                        rekord["Látható"].ToÉrt_Bool(),
-                                        rekord["Törölt"].ToÉrt_Bool()
-                                        ));
-            }
-            catch (HibásBevittAdat ex)
-            {
-                MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            catch (Exception ex)
-            {
-                HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
-                MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            //try
+            //{
+            //    Adatok = MyA.Lista_Adatok(hely, jelszó, táblanév, rekord => new Adat_Belépés_Oldalak(
+            //                            rekord["OldalId"].ToÉrt_Int(),
+            //                            rekord["FromName"].ToStrTrim(),
+            //                            rekord["MenuName"].ToStrTrim(),
+            //                            rekord["MenuFelirat"].ToStrTrim(),
+            //                            rekord["Látható"].ToÉrt_Bool(),
+            //                            rekord["Törölt"].ToÉrt_Bool()
+            //                            ));
+            //}
+            //catch (HibásBevittAdat ex)
+            //{
+            //    MessageBox.Show(ex.Message, "Információ", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //}
+            //catch (Exception ex)
+            //{
+            //    HibaNapló.Log(ex.Message, this.ToString(), ex.StackTrace, ex.Source, ex.HResult);
+            //    MessageBox.Show(ex.Message + "\n\n a hiba naplózásra került.", "A program hibára futott", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
             return Adatok;
         }
 
@@ -103,14 +102,14 @@ namespace Villamos.Kezelők
                 szöveg += $@"( @FromName, @MenuName, @MenuFelirat, @Látható, @Törölt)";
 
 
-                SqliteCommand cmd = new SqliteCommand(szöveg);
-                cmd.Parameters.AddWithValue("@FromName", Adat.FromName);
-                cmd.Parameters.AddWithValue("@MenuName", Adat.MenuName);
-                cmd.Parameters.AddWithValue("@MenuFelirat", Adat.MenuFelirat);
-                cmd.Parameters.AddWithValue("@Látható", Adat.Látható);
-                cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
+                //SqliteCommand cmd = new SqliteCommand(szöveg);
+                //cmd.Parameters.AddWithValue("@FromName", Adat.FromName);
+                //cmd.Parameters.AddWithValue("@MenuName", Adat.MenuName);
+                //cmd.Parameters.AddWithValue("@MenuFelirat", Adat.MenuFelirat);
+                //cmd.Parameters.AddWithValue("@Látható", Adat.Látható);
+                //cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
 
-                MyA.SqLite_Módosítás(hely, jelszó, cmd);
+                //MyA.SqLite_Módosítás(hely, jelszó, cmd);
             }
             catch (HibásBevittAdat ex)
             {
@@ -136,16 +135,16 @@ namespace Villamos.Kezelők
 
                 szöveg += $@"WHERE OldalId=@OldalId;";
 
-                SqliteCommand cmd = new SqliteCommand(szöveg);
+                //SqliteCommand cmd = new SqliteCommand(szöveg);
 
-                cmd.Parameters.AddWithValue("@OldalId", Adat.OldalId);
-                cmd.Parameters.AddWithValue("@FromName", Adat.FromName);
-                cmd.Parameters.AddWithValue("@MenuName", Adat.MenuName);
-                cmd.Parameters.AddWithValue("@MenuFelirat", Adat.MenuFelirat);
-                cmd.Parameters.AddWithValue("@Látható", Adat.Látható);
-                cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
+                //cmd.Parameters.AddWithValue("@OldalId", Adat.OldalId);
+                //cmd.Parameters.AddWithValue("@FromName", Adat.FromName);
+                //cmd.Parameters.AddWithValue("@MenuName", Adat.MenuName);
+                //cmd.Parameters.AddWithValue("@MenuFelirat", Adat.MenuFelirat);
+                //cmd.Parameters.AddWithValue("@Látható", Adat.Látható);
+                //cmd.Parameters.AddWithValue("@Törölt", Adat.Törölt);
 
-                MyA.SqLite_Módosítás(hely, jelszó, cmd);
+                //MyA.SqLite_Módosítás(hely, jelszó, cmd);
             }
             catch (HibásBevittAdat ex)
             {
