@@ -2419,4 +2419,9 @@
   <Target Name="AfterBuild">
   </Target>
   -->
+  <PropertyGroup>
+    <PostBuildEvent>if not exist "$(TargetDir)lib" mkdir "$(TargetDir)lib"
+copy /Y "$(TargetDir)*.dll" "$(TargetDir)lib\"
+</PostBuildEvent>
+  </PropertyGroup>
 </Project>
